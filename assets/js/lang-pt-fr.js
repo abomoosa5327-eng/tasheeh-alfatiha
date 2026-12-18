@@ -3,9 +3,13 @@
    النقل: الإسباني على مدرسة transliteration.org كما تعرضها coran.io،
    والفرنسي على مدرسة ويكيبيديا الفرنسية (lā / ḥ / ʿ)، والبرتغالي على المدرسة العلمية نفسها. */
 window.I18N_EXTRA = {
-  'hero.cta2v':   { pt: 'Erros mais comuns 2 (explicação completa)', fr: 'Erreurs les plus courantes 2 (explication complète)' },
-  'video.cap1':   { pt: 'Erros mais comuns 1 — explicação completa', fr: 'Erreurs les plus courantes 1 — explication complète' },
-  'video.cap2':   { pt: 'Erros mais comuns 2 — explicação completa', fr: 'Erreurs les plus courantes 2 — explication complète' },
+  'hero.b1':      { pt: 'Erros comuns (diga e não diga)', fr: 'Erreurs courantes (à dire et à ne pas dire)' },
+  'hero.b2':      { pt: 'Erros comuns (explicação detalhada)', fr: 'Erreurs courantes (explication détaillée)' },
+  'hero.b3':      { pt: 'Erros comuns (explicação do tajwid)', fr: 'Erreurs courantes (explication du tajwid)' },
+  'hero.b4':      { pt: 'Erros comuns (explicação geral)', fr: 'Erreurs courantes (explication générale)' },
+  'hero.b5':      { pt: 'Erros comuns (explicação breve — palavra por palavra)', fr: 'Erreurs courantes (explication brève — mot par mot)' },
+  'video.cap1':   { pt: 'Erros comuns (explicação detalhada)', fr: 'Erreurs courantes (explication détaillée)' },
+  'video.cap2':   { pt: 'Erros comuns (explicação do tajwid)', fr: 'Erreurs courantes (explication du tajwid)' },
   'wa.copy':      { pt: 'Copiar', fr: 'Copier' },
   'wa.open':      { pt: 'Abrir o grupo do WhatsApp', fr: 'Ouvrir le groupe WhatsApp' },
   'tg.men':       { pt: 'Grupo do Telegram — homens', fr: 'Groupe Telegram — hommes' },
@@ -31,8 +35,6 @@ window.I18N_EXTRA = {
     pt: 'Ouça os erros comuns, reveja sua recitação e envie-a pelo WhatsApp para que um professor a corrija.',
     fr: 'Écoutez les erreurs fréquentes, révisez votre récitation, puis envoyez-la sur WhatsApp pour qu’un enseignant la corrige.'
   },
-  'hero.cta1':    { pt: 'Erros mais comuns (explicação completa)', fr: 'Erreurs les plus courantes (explication complète)' },
-  'hero.ctaShort':{ pt: 'Erros mais comuns (explicação breve)', fr: 'Erreurs les plus courantes (explication brève)' },
   'ma.h3':        { pt: 'Os erros mais comuns', fr: 'Les erreurs les plus courantes' },
   'ma.lead':      { pt: 'Cada versículo tem duas gravações: a primeira com o erro comum e a segunda com a leitura correta. Toque em «O erro» para ouvir a recitação errada e em «A leitura correta» para ouvi-la bem lida.', fr: 'Chaque verset a deux enregistrements : le premier avec l’erreur fréquente, le second avec la lecture correcte. Touchez « L’erreur » pour entendre la récitation fautive et « La lecture correcte » pour l’entendre bien lue.' },
   'ma.bad':       { pt: 'O erro', fr: 'L’erreur' },

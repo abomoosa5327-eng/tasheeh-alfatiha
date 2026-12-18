@@ -74,7 +74,15 @@
     Object.keys(window.SW_SETTINGS).forEach(k => { TXT[k] = Object.assign({}, TXT[k] || {}, { sw: window.SW_SETTINGS[k] }); });
     window.SW_SETTINGS = null;
   }
-  const t = k => { swMerge(); const v = (TXT[k] || {})[L()] || (TXT[k] || {}).ar; return v; };
+  const t = k => {
+    swMerge();
+    /* نص معدّل من لوحة التحكم بيغلب نص ملف الإعدادات */
+    const ov = window.I18N_OVERRIDE && window.I18N_OVERRIDE[L()];
+    const custom = ov && ov['set.' + k];
+    if (typeof custom === 'string' && custom.trim()) return custom;
+    const v = (TXT[k] || {})[L()] || (TXT[k] || {}).ar;
+    return v;
+  };
 
   const btn = $('#setBtn'), panel = $('#setPanel');
   if (!btn || !panel) return;
@@ -89,6 +97,7 @@
     btn.setAttribute('aria-label', t('gear'));
     if ($('#pwaHint') && !deferred && !isStandalone()) $('#pwaHint').textContent = isIOS() ? t('installIos') : t('installAndroid');
   }
+  window.fatihaSettingsPaint = paint;
 
   const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;

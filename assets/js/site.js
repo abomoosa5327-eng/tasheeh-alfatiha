@@ -14,45 +14,13 @@ const CONFIG = {
   // ② مدة الرد المتوقعة (تظهر في الخطوة الرابعة)
   REPLY_TIME: { ar: '٢٤ إلى ٧٢ ساعة', en: '24 to 72 hours', es: '24 a 72 horas', pt: '24 a 72 horas', fr: '24 à 72 heures' },
 
-  // ③ رقما واتساب (WHATSAPP_OPEN=false معناها الاستقبال مقفول: مفيش روابط واتساب شغالة):
-  WHATSAPP_OPEN: true,
-
-  // ③ رقما واتساب: الرقم بصيغة دولية، بلا + وبلا مسافات ولا شرطات.
-  //    مثال لمصر: 201234567890
-  WHATSAPP: {
-    // ——— واتساب الرجال ———
-    men: {
-      number: '966560539978',
-      message: {
-        ar: "السلام عليكم ورحمة الله وبركاته\nأحسن الله إليكم، أودّ إرسال تلاوتي لسورة الفاتحة للتصحيح - مسار الرجال.\n\nنعم:\nشاهدت الأخطاء الشائعة ✅\nواستمعت للتلاوة من الشيخ ✅\nوتدرّبت مع نفسي بالقراءة الذاتية ✅\nوالآن أرسل لكم تلاوتي لتصحيحها 🎙️\nجزاكم الله خيرًا\n\nعلمًا بأنّ الردّ يكون خلال ٢٤ إلى ٧٢ ساعة.\n\nإليكم التلاوة ⬇️",
-        en: "Assalamu alaikum wa rahmatullahi wa barakatuh.\nMay Allah reward you. I would like to send my recitation of Surat Al-Fatihah for correction - men's track.\n\nYes:\nI have watched the common mistakes ✅\nI have listened to the sheikh's recitation ✅\nI have practised on my own ✅\nAnd now I am sending you my recitation to be corrected 🎙️\nJazakum Allahu khairan\n\nPlease note that the reply takes 24 to 72 hours.\n\nHere is my recitation ⬇️",
-        es: "As-salamu alaykum wa rahmatullahi wa barakatuh.\nQue Allah os recompense. Quisiera enviar mi recitación de la sura Al-Fátiha para su corrección - vía de hombres.\n\nSí:\nHe visto los errores comunes ✅\nHe escuchado la recitación del sheij ✅\nHe practicado por mi cuenta ✅\nY ahora os envío mi recitación para que la corrijáis 🎙️\nQue Allah os recompense\n\nTened en cuenta que la respuesta tarda de 24 a 72 horas.\n\nAquí está mi recitación ⬇️",
-        pt: "As-salamu alaykum wa rahmatullahi wa barakatuh.\nQue Allah vos recompense. Gostaria de enviar a minha recitação da sura Al-Fátiha para correção - via dos homens.\n\nSim:\nVi os erros comuns ✅\nOuvi a recitação do xeque ✅\nPratiquei por conta própria ✅\nE agora envio a minha recitação para ser corrigida 🎙️\nQue Allah vos recompense\n\nInformo que a resposta leva de 24 a 72 horas.\n\nAqui está a minha recitação ⬇️",
-        fr: "As-salâmou ‘alaykoum wa rahmatoullâhi wa barakâtouh.\nQu’Allah vous récompense. Je souhaite envoyer ma récitation de la sourate Al-Fâtiha pour correction - canal hommes.\n\nOui :\nJ’ai regardé les erreurs fréquentes ✅\nJ’ai écouté la récitation du cheikh ✅\nJe me suis entraîné seul ✅\nEt maintenant je vous envoie ma récitation pour qu’elle soit corrigée 🎙️\nQu’Allah vous récompense\n\nVeuillez noter que la réponse prend de 24 à 72 heures.\n\nVoici ma récitation ⬇️"
-      }
-    },
-    // ——— واتساب النساء ———
-    women: {
-      number: '966556223073',
-      message: {
-        ar: "السلام عليكم ورحمة الله وبركاته\nأحسن الله إليكم، أودّ إرسال تلاوتي لسورة الفاتحة للتصحيح - مسار النساء.\n\nنعم:\nشاهدت الأخطاء الشائعة ✅\nواستمعت للتلاوة من الشيخ ✅\nوتدرّبت مع نفسي بالقراءة الذاتية ✅\nوالآن أرسل لكم تلاوتي لتصحيحها 🎙️\nجزاكم الله خيرًا\n\nعلمًا بأنّ الردّ يكون خلال ٢٤ إلى ٧٢ ساعة.\n\nإليكم التلاوة ⬇️",
-        en: "Assalamu alaikum wa rahmatullahi wa barakatuh.\nMay Allah reward you. I would like to send my recitation of Surat Al-Fatihah for correction - women's track.\n\nYes:\nI have watched the common mistakes ✅\nI have listened to the sheikh's recitation ✅\nI have practised on my own ✅\nAnd now I am sending you my recitation to be corrected 🎙️\nJazakum Allahu khairan\n\nPlease note that the reply takes 24 to 72 hours.\n\nHere is my recitation ⬇️",
-        es: "As-salamu alaykum wa rahmatullahi wa barakatuh.\nQue Allah os recompense. Quisiera enviar mi recitación de la sura Al-Fátiha para su corrección - vía de mujeres.\n\nSí:\nHe visto los errores comunes ✅\nHe escuchado la recitación del sheij ✅\nHe practicado por mi cuenta ✅\nY ahora os envío mi recitación para que la corrijáis 🎙️\nQue Allah os recompense\n\nTened en cuenta que la respuesta tarda de 24 a 72 horas.\n\nAquí está mi recitación ⬇️",
-        pt: "As-salamu alaykum wa rahmatullahi wa barakatuh.\nQue Allah vos recompense. Gostaria de enviar a minha recitação da sura Al-Fátiha para correção - via das mulheres.\n\nSim:\nVi os erros comuns ✅\nOuvi a recitação do xeque ✅\nPratiquei por conta própria ✅\nE agora envio a minha recitação para ser corrigida 🎙️\nQue Allah vos recompense\n\nInformo que a resposta leva de 24 a 72 horas.\n\nAqui está a minha recitação ⬇️",
-        fr: "As-salâmou ‘alaykoum wa rahmatoullâhi wa barakâtouh.\nQu’Allah vous récompense. Je souhaite envoyer ma récitation de la sourate Al-Fâtiha pour correction - canal femmes.\n\nOui :\nJ’ai regardé les erreurs fréquentes ✅\nJ’ai écouté la récitation du cheikh ✅\nJe me suis entraînée seule ✅\nEt maintenant je vous envoie ma récitation pour qu’elle soit corrigée 🎙️\nQu’Allah vous récompense\n\nVeuillez noter que la réponse prend de 24 à 72 heures.\n\nVoici ma récitation ⬇️"
-      }
-    }
-  },
-
   // ④ اللغة الافتراضية عند أول زيارة: 'ar' أو 'en' أو 'es'
   DEFAULT_LANG: 'ar',
 
 };
 
-/* ---------- السواحلي: مدة الرد ورسائل واتساب ---------- */
+/* ---------- السواحلي: مدة الرد ---------- */
 CONFIG.REPLY_TIME.sw = 'saa 24 hadi 72';
-CONFIG.WHATSAPP.men.message.sw = "Assalamu alaikum wa rahmatullahi wa barakatuh.\nAllah awape kheri. Ningependa kutuma usomaji wangu wa Sura Al-Fatiha ili usahihishwe - njia ya wanaume.\n\nNdiyo:\nNimeona makosa ya kawaida \u2705\nNimesikiliza usomaji wa shehe \u2705\nNimejizoeza peke yangu kwa kusoma \u2705\nNa sasa ninawatumia usomaji wangu ili usahihishwe \ud83c\udf99\ufe0f\nAllah awape kheri\n\nKumbuka kwamba jibu huja ndani ya saa 24 hadi 72.\n\nHuu hapa usomaji wangu \u2b07\ufe0f";
-CONFIG.WHATSAPP.women.message.sw = "Assalamu alaikum wa rahmatullahi wa barakatuh.\nAllah awape kheri. Ningependa kutuma usomaji wangu wa Sura Al-Fatiha ili usahihishwe - njia ya wanawake.\n\nNdiyo:\nNimeona makosa ya kawaida \u2705\nNimesikiliza usomaji wa shehe \u2705\nNimejizoeza peke yangu kwa kusoma \u2705\nNa sasa ninawatumia usomaji wangu ili usahihishwe \ud83c\udf99\ufe0f\nAllah awape kheri\n\nKumbuka kwamba jibu huja ndani ya saa 24 hadi 72.\n\nHuu hapa usomaji wangu \u2b07\ufe0f";
 
 /* ---------- مخزن إعدادات واحد للمستخدم ---------- */
 /* لغة المتصفح عند أول زيارة: en/es/pt/fr، وأي لغة تانية أو غير معروفة → عربي.
@@ -440,11 +408,13 @@ const I18N = {
     en: 'Hear the common mistakes, review your recitation, then send it on WhatsApp for a teacher to correct.',
     es: 'Escucha los errores comunes, repasa tu recitación y envíala por WhatsApp para que un maestro la corrija.'
   },
-  'hero.cta1':    { ar: 'أشهر الأخطاء (الشرح الإجمالي)', en: 'Most common mistakes (full explanation)', es: 'Errores más comunes (explicación completa)' },
-  'hero.ctaShort':{ ar: 'أشهر الأخطاء (الشرح المختصر)', en: 'Most common mistakes (brief explanation)', es: 'Errores más comunes (explicación breve)' },
-  'hero.cta2v':   { ar: 'أشهر الأخطاء ٢ (الشرح الإجمالي)', en: 'Most common mistakes 2 (full explanation)', es: 'Errores más comunes 2 (explicación completa)' },
-  'video.cap1':   { ar: 'أشهر الأخطاء ١ — الشرح الإجمالي', en: 'Most common mistakes 1 — full explanation', es: 'Errores más comunes 1 — explicación completa' },
-  'video.cap2':   { ar: 'أشهر الأخطاء ٢ — الشرح الإجمالي', en: 'Most common mistakes 2 — full explanation', es: 'Errores más comunes 2 — explicación completa' },
+  'hero.b1':      { ar: 'أشهر الأخطاء (قل ولا تقل)', en: 'Common mistakes (say and don’t say)', es: 'Errores comunes (di y no digas)' },
+  'hero.b2':      { ar: 'أشهر الأخطاء (الشرح التفصيلي)', en: 'Common mistakes (detailed explanation)', es: 'Errores comunes (explicación detallada)' },
+  'hero.b3':      { ar: 'أشهر الأخطاء (الشرح التجويدي)', en: 'Common mistakes (tajweed explanation)', es: 'Errores comunes (explicación de tajwid)' },
+  'hero.b4':      { ar: 'أشهر الأخطاء (الشرح الإجمالي)', en: 'Common mistakes (overall explanation)', es: 'Errores comunes (explicación general)' },
+  'hero.b5':      { ar: 'أشهر الأخطاء (الشرح المختصر — كلمة كلمة)', en: 'Common mistakes (brief explanation — word by word)', es: 'Errores comunes (explicación breve — palabra por palabra)' },
+  'video.cap1':   { ar: 'أشهر الأخطاء (الشرح التفصيلي)', en: 'Common mistakes (detailed explanation)', es: 'Errores comunes (explicación detallada)' },
+  'video.cap2':   { ar: 'أشهر الأخطاء (الشرح التجويدي)', en: 'Common mistakes (tajweed explanation)', es: 'Errores comunes (explicación de tajwid)' },
   'video.missing':{ ar: 'الفيديو التاني لسه مش متسجل في اللوحة.', en: 'The second video is not set in the dashboard yet.', es: 'El segundo vídeo aún no está puesto en el panel.' },
   'card.frag':    { ar: 'الخطأ — مفكّك', en: 'The mistake — word by word', es: 'El error — palabra por palabra' },
   'card.fragCap': { ar: 'الكلمات مقطّعة ومكرّرة كما وردت في التسجيل.', en: 'Words broken up and repeated as they came in the recording.', es: 'Palabras cortadas y repetidas tal como suenan en la grabación.' },
@@ -561,7 +531,7 @@ let wordAudio = null;
 let pickTimer = null;
 
 /* data-g يبدأ من صفر، وملفات الكلمات مرقّمة من ١. ASSET_V يمنع كاش قديم على الموبايل */
-const ASSET_V = '33f55775e4';
+const ASSET_V = 'c7e07b762b';
 function wordFile(g) { return 'assets/audio/w' + (Number(g) + 1) + '.mp3?v=' + ASSET_V; }
 
 function playWordAudio(g) {
@@ -623,6 +593,9 @@ function bindWordTaps() {
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const t  = (key, lang) => {
+  /* نص معدّل من لوحة التحكم بيغلب النص الافتراضي */
+  const ov = window.I18N_OVERRIDE && window.I18N_OVERRIDE[lang];
+  if (ov && typeof ov[key] === 'string' && ov[key].trim()) return ov[key];
   const e = I18N[key];
   if (!e) return '';
   return e[lang] || e.en || e.ar || '';
@@ -679,6 +652,11 @@ function setLang(lang, save = true) {
   if (mw && !mw.hidden) renderMushaf();
   if (save) setSave({ lang: LANG });
 }
+
+/* إعادة تسمية أي عنصر عليه data-i18n باللغة الحالية — بتستخدمها أزرار الصفحة بعد ما تتحمّل من اللوحة */
+window.fatihaRelabel = function () {
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n, LANG); });
+};
 
 /* ---------- أرقام عربية-هندية في العربية ---------- */
 function toAr(n) {
@@ -884,31 +862,25 @@ function renderMistakes() {
 function renderSteps() {
   const box = $('#stepsList');
   if (!box) return;
+  /* نص معدّل من اللوحة بيغلب نص الخطوة الافتراضي */
+  const txt = (k, fb) => {
+    const ov = window.I18N_OVERRIDE && window.I18N_OVERRIDE[LANG];
+    const v = ov && ov[k];
+    return (typeof v === 'string' && v.trim()) ? v : fb;
+  };
   box.innerHTML = STEPS.map((s, i) => {
     const last = i === STEPS.length - 1;
     const tag = last ? `<span class="tag">${svg('clock')}${t('steps.timeTag', LANG)} ${CONFIG.REPLY_TIME[LANG]}</span>` : '';
     return `<article class="lvl${last ? ' finish' : ''}">
       <span class="badge">${toAr(i + 1)}</span>
-      <h3>${s[LANG].t}</h3>
-      <p>${s[LANG].d}</p>${tag}
+      <h3>${txt('step' + (i + 1) + '.title', s[LANG].t)}</h3>
+      <p>${txt('step' + (i + 1) + '.desc', s[LANG].d)}</p>${tag}
     </article>`;
   }).join('');
 }
 
-/* ---------- روابط واتساب ---------- */
-function waLink(route) {
-  const c = CONFIG.WHATSAPP[route];
-  return 'https://wa.me/' + c.number + '?text=' + encodeURIComponent(c.message[LANG]);
-}
-let ACTIVE_NUMBERS = null;   // الأرقام والروابط والرسائل القادمة من اللوحة (KV عبر Pages Function)
-function waHref(route) {
-  const info = ACTIVE_NUMBERS && ACTIVE_NUMBERS[route];
-  if (info && info.link) return info.link;
-  const phone = info && info.phone;
-  const msg = (info && info.message) || CONFIG.WHATSAPP[route].message[LANG];
-  if (!phone) return waLink(route);
-  return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
-}
+/* ---------- روابط مجموعات واتساب (مفيش أرقام — لينكات جروبات بس) ---------- */
+let ACTIVE_NUMBERS = null;   // الروابط والأزرار والنصوص القادمة من اللوحة (KV عبر Pages Function)
 function groupLink(route) {
   const g = ACTIVE_NUMBERS && ACTIVE_NUMBERS.groups;
   return g && g[route] ? String(g[route]) : '';
@@ -917,6 +889,10 @@ function updateWa() {
   ['men', 'women'].forEach(route => {
     const a = $('#wa-' + route);
     const gl = groupLink(route);
+    const card = a && a.closest ? a.closest('.wa') : null;
+    /* مفيش أرقام واتساب: الكارت بيظهر بس لما يكون فيه لينك مجموعة محفوظ من اللوحة */
+    if (card) card.hidden = !gl;
+    if (!gl) return;
     const row = $('#glink-' + route);
     if (row) {
       row.hidden = !gl;
@@ -930,7 +906,7 @@ function updateWa() {
       ttl.textContent = custom || t('wa.' + route + '.title', LANG);
     }
     if (!a) return;
-    a.href = gl || waHref(route);
+    a.href = gl;
     const lbl = a.querySelector('[data-i18n="wa.send"]');
     if (lbl) lbl.textContent = t(gl ? 'wa.open' : 'wa.send', LANG);
   });
@@ -977,6 +953,47 @@ document.addEventListener('click', e => {
     if (navigator.clipboard) navigator.clipboard.writeText(gl).then(() => toast(t('wa.copied', LANG))).catch(() => {});
   }
 });
+/* ---------- نصوص معدّلة من لوحة التحكم ---------- */
+/* بتوصل مع /api/active لكل لغة، وبتغلب النصوص الافتراضية في I18N وملف الإعدادات */
+function applyTexts(map) {
+  if (!map || typeof map !== 'object') return;
+  window.I18N_OVERRIDE = window.I18N_OVERRIDE || {};
+  window.I18N_OVERRIDE[LANG] = map;
+  document.title = t('title', LANG);
+  const md = $('meta[name="description"]');
+  if (md) md.setAttribute('content', t('meta', LANG));
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n, LANG); });
+  $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml, LANG); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria, LANG)); });
+  try { renderSteps(); } catch (e) {}
+  try { renderMistakesAudio(); } catch (e) {}
+  try { updateWa(); } catch (e) {}
+  try { updateTelegram(); } catch (e) {}
+  if (window.fatihaRelabel) window.fatihaRelabel();
+  if (window.fatihaSettingsPaint) window.fatihaSettingsPaint();
+}
+window.fatihaApplyTexts = applyTexts;
+
+/* ---------- منصتان أسفل الصفحة (من اللوحة) ---------- */
+function applyPlatforms(p) {
+  if (!p || typeof p !== 'object') return;
+  [['1', 'p1'], ['2', 'p2']].forEach(pair => {
+    const a = document.querySelector('.plat[data-plat="' + pair[0] + '"]');
+    if (!a) return;
+    const it = p[pair[1]] || {};
+    const name = String(it.name || '').trim();
+    const url = String(it.url || '').trim();
+    if (it.hidden || !url) { a.hidden = true; return; }
+    a.hidden = false;
+    a.setAttribute('href', url);
+    const nm = a.querySelector('.plat-name');
+    if (nm && name) nm.textContent = name;
+    const img = a.querySelector('img');
+    if (img && name) img.setAttribute('alt', name);
+  });
+}
+window.fatihaApplyPlatforms = applyPlatforms;
+
 function loadActiveNumbers() {
   if (!window.fetch) return;
   fetch('/api/active?lang=' + encodeURIComponent(LANG), { cache: 'no-store' })
@@ -987,6 +1004,16 @@ function loadActiveNumbers() {
       if (d.videos) VIDEOS = { v1: { id: d.videos.v1 && d.videos.v1.id }, v2: { id: d.videos.v2 && d.videos.v2.id } };
       else if (d.video && d.video.id) VIDEOS = { v1: { id: d.video.id }, v2: { id: '' } };
       updateWa(); updateTelegram();
+      if (d.texts) applyTexts(d.texts);
+      if (d.platforms) applyPlatforms(d.platforms);
+      /* بطاقة الفيديو بتختفي لو الزر بتاعها مخفي أو من غير لينك يوتيوب */
+      const c1 = document.getElementById('video-1'), c2 = document.getElementById('video-2');
+      if (c1) c1.hidden = !(VIDEOS.v1 && VIDEOS.v1.id);
+      if (c2) c2.hidden = !(VIDEOS.v2 && VIDEOS.v2.id);
+      const vg = document.querySelector('#video .vgrid');
+      if (vg && c1 && c2) vg.hidden = c1.hidden && c2.hidden;
+      /* الأزرار الخمسة: buttons.js بيسمع الحدث ده ويطبّق اللي محفوظ في اللوحة */
+      try { document.dispatchEvent(new CustomEvent('fatiha:active', { detail: d })); } catch (e) {}
     })
     .catch(() => {});
 }

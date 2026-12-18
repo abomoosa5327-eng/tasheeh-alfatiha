@@ -4,9 +4,13 @@
    Tafsiri ya kiolesura: imeandikwa kwa Kiswahili sanifu. */
 (function () {
   var I18N_SW = {
-    'hero.cta2v': 'Makosa ya kawaida 2 (maelezo kamili)',
-    'video.cap1': 'Makosa ya kawaida 1 — maelezo kamili',
-    'video.cap2': 'Makosa ya kawaida 2 — maelezo kamili',
+    'hero.b1': 'Makosa ya kawaida (sema na usiseme)',
+    'hero.b2': 'Makosa ya kawaida (maelezo ya kina)',
+    'hero.b3': 'Makosa ya kawaida (maelezo ya tajwidi)',
+    'hero.b4': 'Makosa ya kawaida (maelezo ya jumla)',
+    'hero.b5': 'Makosa ya kawaida (maelezo mafupi — neno kwa neno)',
+    'video.cap1': 'Makosa ya kawaida (maelezo ya kina)',
+    'video.cap2': 'Makosa ya kawaida (maelezo ya tajwidi)',
     'wa.copy': 'Nakili',
     'wa.open': 'Fungua kundi la WhatsApp',
     'tg.men': 'Kundi la Telegram — wanaume',
@@ -29,8 +33,6 @@
     'hero.s3': '<b class="sn">3-</b> Jizoeze kidogo peke yako',
     'hero.s4': '<b class="sn">4-</b> Tuma usomaji wako kwa WhatsApp ili usahihishwe',
     'hero.lead': 'Sikiliza makosa ya kawaida, pitia usomaji wako, kisha utume kwa WhatsApp ili mwalimu akusahihishie.',
-    'hero.cta1': 'Makosa ya kawaida (maelezo kamili)',
-    'hero.ctaShort': 'Makosa ya kawaida (maelezo mafupi)',
     'hero.cta2': 'Tuma usomaji wako',
     'hero.note': 'Hakuna usajili, hakuna programu: kila kitu kinafanyika WhatsApp.',
     'hero.arch.lbl': 'Al-Fatiha · aya saba',
