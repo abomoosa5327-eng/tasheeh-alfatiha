@@ -6,11 +6,11 @@
   var I18N_SW = {
     'hero.b1': 'Makosa ya kawaida (sema na usiseme)',
     'hero.b2': 'Makosa ya kawaida (maelezo ya kina)',
-    'hero.b3': 'Makosa ya kawaida (maelezo ya tajwidi)',
+    'hero.b3': 'Makosa ya kawaida (maelezo ya kielelezo)',
     'hero.b4': 'Makosa ya kawaida (maelezo ya jumla)',
     'hero.b5': 'Makosa ya kawaida (maelezo mafupi — neno kwa neno)',
     'video.cap1': 'Makosa ya kawaida (maelezo ya kina)',
-    'video.cap2': 'Makosa ya kawaida (maelezo ya tajwidi)',
+    'video.cap2': 'Makosa ya kawaida (maelezo ya kielelezo)',
     'wa.copy': 'Nakili',
     'wa.open': 'Fungua kundi la WhatsApp',
     'tg.men': 'Kundi la Telegram — wanaume',

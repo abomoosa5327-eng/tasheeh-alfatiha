@@ -6,7 +6,7 @@
 <title>تصحيح الفاتحة — تلاوة ومراجعة وتصحيح سورة الفاتحة</title>
 <meta name="description" content="تسمع الأخطاء الشائعة في سورة الفاتحة، تراجع قراءتك، ثم ترسل تلاوتك على واتساب ليصححها معلم. مسار للرجال ومسار للنساء.">
 <meta name="theme-color" content="#0B3A6C">
-<meta name="build" content="c7e07b762b">
+<meta name="build" content="7c8c33ffd0">
 <meta property="og:title" content="تصحيح الفاتحة">
 <meta property="og:description" content="أتقن قراءة سورة الفاتحة: فيديو الأخطاء الشائعة، والسورة كاملة، ومساران على واتساب للرجال والنساء.">
 <meta property="og:type" content="website">
@@ -16,9 +16,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الفاتحة">
+<link rel="preload" href="assets/fonts/lalezar_v16_zrfl0HLVx-HwTP82YaL4IxL0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tajawal_v12_Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tajawal_v12_Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/scheherazadenew_v21_4UaerFhTvxVnHDvUkUiHg8jprP4DM79DLlQI-bKn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/logo.png" as="image" type="image/png">
+<style>html.ff-gate body{visibility:hidden}html.ff-gate body>*{pointer-events:none}</style>
+<script>(function(){var d=document.documentElement;d.className+=" ff-gate";setTimeout(function(){d.classList.remove("ff-gate")},1700);})();</script>
+<noscript><style>html.ff-gate body{visibility:visible}</style></noscript>
 <link rel="preload" href="assets/fonts/tajawal_v12_Iura6YBj_oCad4k1nzSBC45I.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/site.css?v=c7e07b762b">
+<link rel="stylesheet" href="assets/css/site.css?v=7c8c33ffd0">
 </head>
 <body>
 
@@ -88,6 +96,26 @@
     </div>
   </div>
 </header>
+<script>
+/* بوابة أول عرض: ما نكشفش الصفحة غير بعد ما خطوط أول شاشة واللوجو يجهزوا (بسقف ١٢٠٠ms)،
+   فمفيش تبديل خط بعد الرسم ومفيش وميض. */
+(function () {
+  var d = document.documentElement;
+  function show() { d.classList.remove('ff-gate'); }
+  function ready() {
+    var tasks = [];
+    if (document.fonts && document.fonts.ready) tasks.push(document.fonts.ready.catch(function () {}));
+    var imgs = [].slice.call(document.querySelectorAll('.brand .mark'));
+    imgs.forEach(function (im) {
+      if (im.complete && im.naturalWidth) return;
+      tasks.push(new Promise(function (res) { im.addEventListener('load', res); im.addEventListener('error', res); }));
+    });
+    var cap = new Promise(function (res) { setTimeout(res, 1200); });
+    return Promise.race([Promise.all(tasks), cap]);
+  }
+  ready().then(show, show);
+})();
+</script>
 
 <!-- شريط اختيار اللغة عند أول زيارة: يظهر مرة واحدة لكل جهاز، ومالوش أي حجب للمحتوى -->
 <div class="lang-bar" id="langBar" hidden>
@@ -104,6 +132,27 @@
 </div>
 
 <main id="top">
+
+  <!-- ======================= بطاقة تدبرات وفوائد ======================= -->
+  <section class="tadabbur" id="tadabbur" aria-label="تدبرات وفوائد من سورة الفاتحة">
+    <div class="wrap">
+      <div class="tb-card" id="tadabburBox">
+        <div class="tb-head">
+          <span class="tb-orn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.4S9.4 4.3 3.8 4.3v13.1c5.6 0 8.2 2.1 8.2 2.1s2.6-2.1 8.2-2.1V4.3C14.6 4.3 12 6.4 12 6.4z"/><path d="M12 6.4v13.1"/></svg></span>
+          <h2 class="tb-title">تدبرات وفوائد من سورة الفاتحة</h2>
+        </div>
+        <div class="tb-kicker"><span class="tb-cat" data-tb="cat"></span></div>
+        <p class="tb-text" data-tb="text"></p>
+        <div class="tb-foot">
+          <button type="button" class="tb-next" data-tb="next">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 11-2.6-6.1"/><path d="M21 4v5.5h-5.5"/></svg>
+            <span>فائدة أخرى</span>
+          </button>
+          <span class="tb-src" data-tb="src"></span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ======================= الترحيب ======================= -->
   <section class="hero">
@@ -129,7 +178,7 @@
             </a>
             <a class="btn btn-line" data-b="b3" href="https://youtu.be/gHCvfC-5FDo" target="_blank" rel="noopener">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg>
-              <span data-i18n="hero.b3">أشهر الأخطاء (الشرح التجويدي)</span>
+              <span data-i18n="hero.b3">أشهر الأخطاء (الشرح التوضيحي)</span>
             </a>
             <a class="btn btn-go" data-b="b4" href="https://youtu.be/DQbgu7IaZMQ" target="_blank" rel="noopener">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg>
@@ -269,7 +318,7 @@
           </div>
           <div class="cap">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg>
-            <span data-i18n="video.cap2">أشهر الأخطاء (الشرح التجويدي)</span>
+            <span data-i18n="video.cap2">أشهر الأخطاء (الشرح التوضيحي)</span>
           </div>
         </div>
       </div>
@@ -384,6 +433,25 @@
     <div class="wrap">
       <h2 data-i18n="final.h2">الفاتحة تستحق</h2>
       <p data-i18n-html="final.p">تكرر الفاتحة في الصلاة الفريضة كل يوم <b class="hl">١٧ مرة⁠،</b> ومن يحافظ على السنن الرواتب والوتر والضحى فربما يكررها <b class="hl">٣٠ إلى ٤٠ مرة</b> كل يوم⁠، صححها فالفاتحة تستحق⁠.</p>
+
+      <div class="ramadan" id="ramadanBox">
+        <div class="rm-card">
+          <div class="rm-orn" aria-hidden="true">
+            <span class="rm-line"></span>
+            <svg class="rm-crescent" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <span class="rm-line"></span>
+          </div>
+          <h3 class="rm-title" data-rm="title">اقترب رمضان ١٤٤٨ هـ — اللهم بلغنا رمضان!</h3>
+          <p class="rm-lead" data-rm="lead">باقي على رمضان المبارك <b data-rm="leadnum">٥٢</b> يومًا بإذن الله</p>
+          <div class="rm-grid">
+            <div class="rm-cell"><span class="rm-num" data-rm="d">٥٢</span><span class="rm-unit">يوم</span></div>
+            <div class="rm-cell"><span class="rm-num" data-rm="h">٠٠</span><span class="rm-unit">ساعة</span></div>
+            <div class="rm-cell"><span class="rm-num" data-rm="m">٠٠</span><span class="rm-unit">دقيقة</span></div>
+            <div class="rm-cell"><span class="rm-num" data-rm="s">٠٠</span><span class="rm-unit">ثانية</span></div>
+          </div>
+          <p class="rm-note">التاريخ تقديري وفق تقويم أم القرى، ويثبت بدء الشهر بالرؤية الشرعية.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -406,13 +474,17 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/lang-pt-fr.js?v=c7e07b762b"></script>
-<script src="assets/js/tajweed.js?v=c7e07b762b"></script>
-<script src="assets/js/lang-sw.js?v=c7e07b762b"></script>
-<script src="assets/js/take-timing.js?v=c7e07b762b"></script>
-<script src="assets/js/buttons.js?v=c7e07b762b"></script>
-<script src="assets/js/site.js?v=c7e07b762b"></script>
-    <script src="assets/js/settings.js?v=c7e07b762b"></script>
-<script src="assets/js/audio.js?v=c7e07b762b"></script>
-</body>
+<script src="assets/js/lang-pt-fr.js?v=7c8c33ffd0"></script>
+<script src="assets/js/tajweed.js?v=7c8c33ffd0"></script>
+<script src="assets/js/lang-sw.js?v=7c8c33ffd0"></script>
+<script src="assets/js/take-timing.js?v=7c8c33ffd0"></script>
+<script src="assets/js/buttons.js?v=7c8c33ffd0"></script>
+<script src="assets/js/site.js?v=7c8c33ffd0"></script>
+    <script src="assets/js/settings.js?v=7c8c33ffd0"></script>
+<script src="assets/js/tadabbur-data.js?v=7c8c33ffd0"></script>
+<script src="assets/js/tadabbur.js?v=7c8c33ffd0"></script>
+<script src="assets/js/ramadan.js?v=7c8c33ffd0"></script>
+<script src="assets/js/audio.js?v=7c8c33ffd0"></script>
+<script>window.__cls=0;(function(){try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(!e.hadRecentInput)window.__cls+=e.value;});}).observe({type:'layout-shift',buffered:true});}catch(e){}
+setTimeout(function(){document.title='CLS='+window.__cls.toFixed(4)+' fonts='+(document.fonts?document.fonts.status:'na');},2200);})();</script></body>
 </html>

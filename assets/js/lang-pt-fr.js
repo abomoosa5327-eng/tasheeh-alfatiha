@@ -5,11 +5,11 @@
 window.I18N_EXTRA = {
   'hero.b1':      { pt: 'Erros comuns (diga e não diga)', fr: 'Erreurs courantes (à dire et à ne pas dire)' },
   'hero.b2':      { pt: 'Erros comuns (explicação detalhada)', fr: 'Erreurs courantes (explication détaillée)' },
-  'hero.b3':      { pt: 'Erros comuns (explicação do tajwid)', fr: 'Erreurs courantes (explication du tajwid)' },
+  'hero.b3':      { pt: 'Erros comuns (explicação ilustrativa)', fr: 'Erreurs courantes (explication illustrée)' },
   'hero.b4':      { pt: 'Erros comuns (explicação geral)', fr: 'Erreurs courantes (explication générale)' },
   'hero.b5':      { pt: 'Erros comuns (explicação breve — palavra por palavra)', fr: 'Erreurs courantes (explication brève — mot par mot)' },
   'video.cap1':   { pt: 'Erros comuns (explicação detalhada)', fr: 'Erreurs courantes (explication détaillée)' },
-  'video.cap2':   { pt: 'Erros comuns (explicação do tajwid)', fr: 'Erreurs courantes (explication du tajwid)' },
+  'video.cap2':   { pt: 'Erros comuns (explicação ilustrativa)', fr: 'Erreurs courantes (explication illustrée)' },
   'wa.copy':      { pt: 'Copiar', fr: 'Copier' },
   'wa.open':      { pt: 'Abrir o grupo do WhatsApp', fr: 'Ouvrir le groupe WhatsApp' },
   'tg.men':       { pt: 'Grupo do Telegram — homens', fr: 'Groupe Telegram — hommes' },

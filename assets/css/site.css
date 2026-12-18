@@ -1066,3 +1066,144 @@ html:not([lang="ar"]) .vcard .vq {
 
 /* بطاقة الفيديو: توقف السكرول تحتها بمسافة عشان الهيدر الثابت */
 .video-card { scroll-margin-top: 92px; }
+
+/* =====================================================================
+   بطاقة تدبرات وفوائد من سورة الفاتحة (تحت شريط اللغات وفوق عنوان الهيرو)
+   الشكل المعتمد (A): كريمي بحد أخضر رفيع وظل ناعم، خط نسخي (Scheherazade)
+   ===================================================================== */
+.tadabbur { padding: 16px 0 2px; }
+.tadabbur .wrap { max-width: 880px; }
+.tb-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #FFFDF9 0%, #F9F1DC 100%);
+  border: 1px solid #C3DECE;
+  border-radius: 22px;
+  padding: 16px 20px 12px;
+  box-shadow: 0 10px 26px rgba(15,122,74,.10), 0 1px 0 rgba(255,255,255,.9) inset;
+  display: grid; gap: 0;
+}
+.tb-card::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 14px; bottom: 14px; width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #0F7A4A, #6FBF8E);
+}
+.tb-head { display: flex; align-items: center; gap: 10px; padding-block: 2px 6px; }
+.tb-orn { color: var(--green); flex: none; display: grid; place-items: center; }
+.tb-orn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tb-title {
+  margin: 0; flex: 1 1 auto;
+  font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(18px, 4.8vw, 22px); color: var(--navy); line-height: 1.5;
+}
+/* التصنيف في سطر ثابت لوحده: مكانه ما بيتغيّرش مهما طال اسم التصنيف */
+.tb-kicker { min-height: 26px; display: flex; align-items: center; margin-block: 0 6px; }
+.tb-cat {
+  background: rgba(15,122,74,.09); color: #0C6842;
+  font-family: var(--f-ui); font-weight: 800; font-size: 11.5px; line-height: 1;
+  padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(15,122,74,.24);
+  white-space: nowrap;
+}
+/* النص: ارتفاع ثابت لا يقفز بين الفوائد */
+.tb-text {
+  margin: 0; color: #22203A;
+  font-family: 'Scheherazade New', 'Amiri', serif;
+  font-size: clamp(20px, 5.6vw, 25px); font-weight: 700;
+  line-height: 1.95; direction: rtl; text-align: right; text-wrap: pretty;
+  min-height: calc(1.95em * 3.5);
+}
+/* الفوتر: زرار «فائدة أخرى» على اليمين دائمًا، والمصدر على الشمال دائمًا */
+.tb-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px 12px; flex-wrap: nowrap;
+  border-top: 1px solid #E2EFE7; padding-top: 10px; margin-top: 8px;
+  min-height: 54px;
+}
+.tb-src {
+  order: 2; flex: 0 0 auto; width: 42%;
+  font-family: var(--f-ui); font-size: 12px; font-weight: 700; color: #6A6478;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-align: left; line-height: 1.4;
+}
+.tb-next {
+  order: 1; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 8px 16px;
+  font-family: var(--f-ui); font-weight: 800; font-size: 14px;
+  color: #fff; background: var(--green);
+  border: 0; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 3px 0 var(--green-deep);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .1s ease, box-shadow .1s ease, background .15s ease;
+}
+.tb-next:hover { background: #118654; }
+.tb-next:active { transform: translateY(3px); box-shadow: 0 0 0 var(--green-deep); }
+.tb-next .ico { width: 1.15em; height: 1.15em; }
+@media (min-width: 700px) {
+  .tb-card { padding: 18px 26px 14px; }
+  .tb-text { line-height: 2.05; }
+}
+
+/* الوضع المظلم (لو أضيف للموقع لاحقًا) */
+:root[data-theme="dark"] .tb-card { background: linear-gradient(180deg,#0E2B29,#0A211F); border-color: #2F6B67; box-shadow: none; }
+:root[data-theme="dark"] .tb-title { color: #EAF3F1; }
+:root[data-theme="dark"] .tb-text { color: #F2F7F5; }
+:root[data-theme="dark"] .tb-src { color: #9FB6B2; }
+:root[data-theme="dark"] .tb-foot { border-top-color: #24524E; }
+:root[data-theme="dark"] .tb-orn { color: #8FD8F5; }
+:root[data-theme="dark"] .tb-cat { background: rgba(143,216,245,.12); color: #8FD8F5; border-color: rgba(143,216,245,.3); }
+:root[data-theme="dark"] .tb-next { background: #157A4E; }
+
+/* =====================================================================
+   عدّاد رمضان — أسفل قسم «الفاتحة تستحق» وفوق المنصتين
+   ===================================================================== */
+.ramadan { width: min(540px, 100%); margin: 10px auto 4px; }
+.rm-card {
+  position: relative;
+  background: linear-gradient(180deg, #0F2F57 0%, #0A2340 100%);
+  border: 2px solid var(--brand-gold);
+  border-radius: 22px;
+  padding: 20px 14px 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.28);
+  display: grid; gap: 12px; justify-items: center;
+}
+.rm-card::before {
+  content: ""; position: absolute; inset: 6px;
+  border: 1px solid rgba(196,154,82,.42); border-radius: 16px; pointer-events: none;
+}
+.rm-orn { display: flex; align-items: center; gap: 9px; }
+.rm-line { width: 38px; height: 1px; background: rgba(196,154,82,.75); }
+.rm-crescent { width: 21px; height: 21px; fill: var(--brand-gold); }
+.rm-title {
+  margin: 0; color: #FFFFFF; text-align: center;
+  font-size: clamp(17px, 4.7vw, 22px); font-weight: 900; line-height: 1.7;
+}
+.rm-lead {
+  margin: 0; color: #C9D8EC; text-align: center;
+  font-size: clamp(14px, 3.9vw, 16.5px); font-weight: 600; line-height: 1.9;
+}
+.rm-lead b { color: #FFD84D; font-weight: 900; font-size: 1.14em; }
+.rm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; width: 100%; }
+.rm-cell {
+  background: rgba(255,255,255,.055); min-height: 74px; align-content: center;
+  border: 1px solid rgba(196,154,82,.38);
+  border-radius: 14px; padding: 10px 3px 8px;
+  display: grid; gap: 5px; justify-items: center;
+}
+.rm-num {
+  color: #F3D492; font-family: var(--f-display);
+  font-size: clamp(23px, 7.2vw, 33px); line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rm-unit { color: #AFC3DB; font-size: clamp(11px, 3.2vw, 13px); font-weight: 700; }
+.rm-note {
+  margin: 0; color: #93A9C4; text-align: center;
+  font-size: clamp(11px, 3.1vw, 12.5px); line-height: 1.9; max-width: 34em;
+}
+:root[data-theme="dark"] .rm-card { background: linear-gradient(180deg,#071F1E,#051615); }
+
+/* زر «أشهر الأخطاء (الشرح المختصر — كلمة كلمة)» في سطر واحد مثل باقي الأزرار */
+.hero-cta .cta-stack .btn-red {
+  white-space: nowrap; letter-spacing: -.2px; padding-inline: 10px; gap: 8px;
+  font-size: clamp(13px, 3.65vw, 17px);
+}
+.hero-cta .cta-stack .btn-red .ico { width: 1.12em; height: 1.12em; }
