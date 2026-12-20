@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var COLOR = { green: 'btn-go', white: 'btn-line', red: 'btn-red' };
-  var box = null, defaults = null, current = [];
+  var box = null, defaults = null, current = [], signature = null, player = null;
 
   function ytId(input) {
     var s = String(input || '').trim();
@@ -32,6 +32,8 @@
       var span = el.querySelector('[data-i18n]') || el.querySelector('span');
       defaults[el.getAttribute('data-b')] = {
         el: el,
+        url: el.dataset.yt || el.getAttribute('href'),
+        color: el.classList.contains('btn-red') ? 'red' : el.classList.contains('btn-line') ? 'white' : 'green',
         i18n: span ? span.getAttribute('data-i18n') : '',
         text: span ? span.textContent : ''
       };
@@ -51,7 +53,7 @@
 
   function apply(list) {
     if (!box) captureDefaults();
-    if (!box || !list || !list.length) return;
+    if (!box || !Array.isArray(list)) return;
     current = list;
     var keep = {};
     var frag = document.createDocumentFragment();
@@ -106,16 +108,19 @@
   function cardHtml(item) {
     var title = labelFor(item, defaults && defaults[item.id]);
     var key = item.title ? '' : (item.i18n || '');
+    var tmp = document.createElement('span');
+    tmp.textContent = title;
+    var safeTitle = tmp.innerHTML;
     return '<div class="video-card" id="video-' + item.id + '" data-bid="' + item.id + '">' +
       '<div class="frame">' +
-        '<button class="facade" type="button" data-play="' + item.id + '" aria-label="' + title.replace(/"/g, '&quot;') + '">' +
+        '<button class="facade" type="button" data-play="' + item.id + '" aria-label="' + safeTitle.replace(/"/g, '&quot;') + '">' +
           '<svg class="facade-arch" viewBox="0 0 430 560" aria-hidden="true"><path d="M14 560 V214 C14 118 120 62 215 14 C310 62 416 118 416 214 V560" fill="none" stroke="#C49A52" stroke-width="8"/></svg>' +
           '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"/></svg></span>' +
           '<span class="facade-lbl" data-i18n="video.play">شاهد الفيديو</span>' +
         '</button>' +
       '</div>' +
       '<div class="cap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg>' +
-        '<span' + (key ? ' data-i18n="' + key + '"' : '') + '>' + title + '</span></div>' +
+        '<span' + (key ? ' data-i18n="' + key + '"' : '') + '>' + safeTitle + '</span></div>' +
       '</div>';
   }
 
@@ -131,13 +136,22 @@
     });
     if (!n) { grid.hidden = true; return; }
     grid.hidden = false;
+    player = null;
     grid.innerHTML = html;
     if (window.fatihaRelabel) window.fatihaRelabel();
   }
 
   function playCard(card) {
+    if (player && player.card !== card) {
+      player.frame.replaceWith(player.facade);
+      player = null;
+    }
     var facade = card && card.querySelector('.facade');
-    if (!facade) return;
+    if (!facade) {
+      var frame = card && card.querySelector('iframe');
+      if (frame) frame.src = frame.src;
+      return;
+    }
     var id = '';
     for (var i = 0; i < current.length; i++) {
       if ('video-' + current[i].id === card.id) id = ytId(current[i].url);
@@ -150,6 +164,7 @@
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allowFullscreen = true;
     facade.replaceWith(iframe);
+    player = { card: card, frame: iframe, facade: facade };
   }
 
   document.addEventListener('click', function (e) {
@@ -165,18 +180,33 @@
     if (!card) return;
     e.preventDefault();
     playCard(card);
-    if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (card.scrollIntoView) card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
     if (history.replaceState) history.replaceState(null, '', '#' + card.id);
   });
 
+  function paint(list) {
+    list = list.filter(function (item) { return item && !item.hidden && /^[A-Za-z0-9_-]+$/.test(item.id); });
+    var next = JSON.stringify(list.map(function (item) { return [item.id, ytId(item.url) || item.url, item.color, item.title || '', item.i18n || '']; }));
+    if (next === signature) return;
+    signature = next;
+    apply(list);
+    buildGrid(list);
+  }
+
+  function init() {
+    captureDefaults();
+    if (!defaults) return;
+    paint(Object.keys(defaults).map(function (id) {
+      var b = defaults[id];
+      return { id: id, url: b.url, color: b.color, i18n: b.i18n };
+    }));
+  }
+
   document.addEventListener('fatiha:active', function (e) {
     var d = e && e.detail;
-    if (d && d.buttons) {
-      apply(d.buttons);
-      buildGrid(d.buttons);
-    }
+    if (d && Array.isArray(d.buttons)) paint(d.buttons);
   });
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', captureDefaults);
-  else captureDefaults();
+  /* Keep the four embedded players available in the default or offline version. */
+  init();
 })();

@@ -245,7 +245,7 @@ function verseCardHtml(it) {
   const txt = verseTextOf(it);
   const w = it.wrong || {}, g = it.right || {};
   const badBtn = `<button type="button" class="vbtn bad" data-src="assets/audio/mistakes/takes/${w.f}" data-take="${w.id}">
-      <span class="vb-t">${t('ma.bad', LANG)}</span><span class="mark">&#10007;</span>${ICO_SPEAKER_SM}</button>`;
+      <span class="vb-t">${t('ma.bad', LANG)}</span>${ICO_SPEAKER_SM}</button>`;
   const goodBtn = `<button type="button" class="vbtn good" data-src="assets/audio/mistakes/takes/${g.f}" data-take="${g.id}">
       <span class="vb-t">${t('ma.good', LANG)}</span><span class="mark">&#10003;</span>${ICO_SPEAKER_SM}</button>`;
   return `<article class="vcard" data-key="${it.key}">
@@ -299,12 +299,12 @@ function playTake(btn) {
   const tid = btn.dataset.take;
   const kind = btn.classList.contains('bad') ? 'wrong' : 'right';
   if (wrap) { wrap.dataset.kind = kind; wrap.classList.add('live'); }
-  a.addEventListener('play', () => { if (tid && wrap) startTakeSync(wrap, a, tid); });
-  a.addEventListener('ended', () => stopMistake());
-  a.addEventListener('error', () => { stopMistake(); toast(t('audio.error', LANG)); });
+  a.onplay = () => { if (MA_AUDIO === a && tid && wrap) startTakeSync(wrap, a, tid); };
+  a.onended = () => { if (MA_AUDIO === a) stopMistake(); };
+  a.onerror = () => { if (MA_AUDIO === a) { stopMistake(); toast(t('audio.error', LANG)); } };
   btn.classList.add('is-playing');
   const p = a.play();
-  if (p && p.catch) p.catch(() => btn.classList.remove('is-playing'));
+  if (p && p.catch) p.catch(() => { if (MA_AUDIO === a) stopMistake(); });
 }
 
 
@@ -531,7 +531,7 @@ let wordAudio = null;
 let pickTimer = null;
 
 /* data-g يبدأ من صفر، وملفات الكلمات مرقّمة من ١. ASSET_V يمنع كاش قديم على الموبايل */
-const ASSET_V = 'c7e07b762b';
+const ASSET_V = 'f9b2e6ad02';
 function wordFile(g) { return 'assets/audio/w' + (Number(g) + 1) + '.mp3?v=' + ASSET_V; }
 
 function playWordAudio(g) {
@@ -996,22 +996,17 @@ window.fatihaApplyPlatforms = applyPlatforms;
 
 function loadActiveNumbers() {
   if (!window.fetch) return;
-  fetch('/api/active?lang=' + encodeURIComponent(LANG), { cache: 'no-store' })
+  const requestedLang = LANG;
+  fetch('/api/active?lang=' + encodeURIComponent(requestedLang), { cache: 'no-store' })
     .then(r => (r.ok ? r.json() : null))
     .then(d => {
-      if (!d) return;
+      if (!d || requestedLang !== LANG) return;
       ACTIVE_NUMBERS = d;
       if (d.videos) VIDEOS = { v1: { id: d.videos.v1 && d.videos.v1.id }, v2: { id: d.videos.v2 && d.videos.v2.id } };
       else if (d.video && d.video.id) VIDEOS = { v1: { id: d.video.id }, v2: { id: '' } };
       updateWa(); updateTelegram();
       if (d.texts) applyTexts(d.texts);
       if (d.platforms) applyPlatforms(d.platforms);
-      /* بطاقة الفيديو بتختفي لو الزر بتاعها مخفي أو من غير لينك يوتيوب */
-      const c1 = document.getElementById('video-1'), c2 = document.getElementById('video-2');
-      if (c1) c1.hidden = !(VIDEOS.v1 && VIDEOS.v1.id);
-      if (c2) c2.hidden = !(VIDEOS.v2 && VIDEOS.v2.id);
-      const vg = document.querySelector('#video .vgrid');
-      if (vg && c1 && c2) vg.hidden = c1.hidden && c2.hidden;
       /* الأزرار الخمسة: buttons.js بيسمع الحدث ده ويطبّق اللي محفوظ في اللوحة */
       try { document.dispatchEvent(new CustomEvent('fatiha:active', { detail: d })); } catch (e) {}
     })
@@ -1030,23 +1025,6 @@ function toast(msg) {
 
 /* ---------- التشغيل ---------- */
 document.addEventListener('DOMContentLoaded', () => {
-  // الفيديو: صورة الغلاف أولًا (أسرع على الجوال)، ويُحمَّل مشغل يوتيوب
-  // الخاص بالخصوصية youtube-nocookie عند الضغط على زر التشغيل.
-  $$('.facade[data-video]').forEach(facade => {
-    facade.addEventListener('click', () => {
-      const slot = facade.dataset.video;
-      const vid = (VIDEOS[slot] && VIDEOS[slot].id) || '';
-      if (!vid) { toast(t('video.missing', LANG)); return; }
-      const iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1&playsinline=1&autoplay=1';
-      iframe.title = t(slot === 'v2' ? 'video.cap2' : 'video.cap1', LANG);
-      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allowFullscreen = true;
-      facade.replaceWith(iframe);
-    });
-  });
-
   const S = setLoad();
   const lbtn = $('#langBtn'), lmenu = $('#langMenu');
   if (lbtn && lmenu) {

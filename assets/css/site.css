@@ -1207,3 +1207,17 @@ html:not([lang="ar"]) .vcard .vq {
   font-size: clamp(13px, 3.65vw, 17px);
 }
 .hero-cta .cta-stack .btn-red .ico { width: 1.12em; height: 1.12em; }
+
+/* Reserve space for the language and settings controls on narrow screens. */
+@media (max-width: 640px) {
+  .top .wrap > .brand { flex: 1 1 0; }
+  .top .brand > span { min-width: 0; }
+  .top .brand b, .top .brand small { white-space: normal; overflow-wrap: anywhere; }
+  .top .wrap > .lang { flex: 0 0 auto; }
+  .top .lang-btn > svg { flex-shrink: 0; }
+}
+@media (max-width: 420px) {
+  .top .wrap { padding-inline: 16px; }
+  .top .brand { gap: 8px; }
+  .top .brand .mark { width: 30px; height: 42px; object-fit: contain; }
+}
