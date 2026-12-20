@@ -87,6 +87,8 @@
   const btn = $('#setBtn'), panel = $('#setPanel');
   if (!btn || !panel) return;
 
+  let downloadState = null;
+
   function paint() {
     swMerge();
     document.querySelectorAll('[data-set]').forEach(el => {
@@ -94,6 +96,8 @@
       if (k === 'installBtn' || k === 'offlineBtn' || k === 'shareBtn' || k === 'gear' || k === 'title') el.textContent = t(k);
       else if (k !== 'offlineVideo') el.textContent = t(k);
     });
+    const dlLabel = $('#dlText');
+    if (dlLabel && !$('#dlBar').hidden) dlLabel.textContent = downloadState ? t('progress')(downloadState.done, downloadState.total) : t('dlStart');
     btn.setAttribute('aria-label', t('gear'));
     if ($('#pwaHint') && !deferred && !isStandalone()) $('#pwaHint').textContent = isIOS() ? t('installIos') : t('installAndroid');
   }
@@ -173,6 +177,7 @@
     const d = ev.data || {};
     const st = $('#offlineState'), prog = $('#offlineProg');
     if (d.type === 'progress') {
+      downloadState = d;
       if (pendingUpdate) { updateLine(t('updating')(d.done, d.total), false); return; }
       const fill = document.getElementById('dlFill'), dtxt = document.getElementById('dlText');
       const bar = document.getElementById('dlBar');
@@ -210,7 +215,9 @@
     if (!('serviceWorker' in navigator)) { if (st) st.textContent = t('partial')(1); return; }
     const r = reg || await register();
     if (!r) { if (st) st.textContent = t('partial')(1); return; }
-    const urls = await (await fetch('offline.json?v=' + BUILD, { cache: 'no-store' })).json();
+    let urls;
+    try { urls = await (await fetch('offline.json?v=' + BUILD, { cache: 'no-store' })).json(); }
+    catch (e) { if (st) st.textContent = t('partial')(1); return; }
     const target = r.active || r.waiting || r.installing;
     if (!target) { if (st) st.textContent = t('partial')(1); return; }
     target.postMessage({ type: 'precache', urls });
@@ -256,6 +263,7 @@
     const have = await cacheCount(target);
     if (have >= urls.length) return;          /* محمّل بالكامل من قبل */
     const bar = dlBar();
+    downloadState = null;
     bar.hidden = false;
     const txt = document.getElementById('dlText');
     if (txt) txt.textContent = t('dlStart');

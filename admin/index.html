@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0B3A6C">
+<title>لوحة التحكم — تصحيح الفاتحة</title>
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/admin/app.css?v=f9b2e6ad02">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 430 560" preserveAspectRatio="none"><path d="M14 560 V214 C14 118 120 62 215 14 C310 62 416 118 416 214 V560" fill="none" stroke="#C49A52" stroke-width="7"/></svg>
+</div>
+
+<main class="shell">
+  <!-- ====== الدخول ====== -->
+  <section id="loginView" class="card login">
+    <div class="brand">
+      <img src="/assets/logo.png" alt="" width="46" height="64">
+      <span>تصحيح الفاتحة</span>
+    </div>
+    <h1>لوحة التحكم</h1>
+    <p class="sub">أدخل كلمة السر للمتابعة.</p>
+    <form id="loginForm" autocomplete="on">
+      <p class="who">المستخدم: <b>admin</b></p>
+      <label for="pw">كلمة السر</label>
+      <div class="field">
+        <input id="pw" name="password" type="password" autocomplete="current-password" required minlength="4">
+        <button type="button" class="eye" id="eye" aria-label="إظهار كلمة السر">👁</button>
+      </div>
+      <button class="btn gold" type="submit" id="loginBtn">دخول</button>
+    </form>
+    <p class="msg" id="loginMsg" role="alert"></p>
+  </section>
+
+  <!-- ====== اللوحة ====== -->
+  <section id="dashView" hidden>
+    <header class="topbar">
+      <div class="tb-right">
+        <h1>لوحة التحكم</h1>
+        <p class="sub">توقيت السعودية <b id="nowClock">—:—</b> · <span id="savedNote">—</span></p>
+      </div>
+      <button class="btn ghost" id="logoutBtn" type="button">خروج</button>
+    </header>
+
+    <nav class="tnav-row" role="tablist">
+      <button class="tnav on" type="button" data-tab="buttons" role="tab">الأزرار والفيديوهات</button>
+      <button class="tnav" type="button" data-tab="wa" role="tab">واتساب</button>
+      <button class="tnav" type="button" data-tab="tg" role="tab">تليجرام</button>
+      <button class="tnav" type="button" data-tab="texts" role="tab">نصوص الموقع</button>
+      <button class="tnav" type="button" data-tab="pw" role="tab">كلمة السر</button>
+    </nav>
+
+    <!-- ====== الأزرار ====== -->
+    <section class="panel tabpane" id="tab-buttons">
+      <h2>أزرار الصفحة الرئيسية</h2>
+      <p class="sub">الأزرار اللي بتظهر تحت الترحيب، بالترتيب اللي تحت. عدّل العنوان أو اللينك، غيّر اللون، رتّب، أخفِ، أو احذف — وبعدين اضغط «حفظ الأزرار».</p>
+      <div id="btnList" class="blist"></div>
+      <div class="panel-actions">
+        <button class="btn ghost" id="btnAdd" type="button">+ إضافة زر</button>
+        <button class="btn green" id="btnSave" type="button">حفظ الأزرار</button>
+      </div>
+      <p class="msg" id="btnMsg" role="alert"></p>
+      <p class="hint">العنوان الفاضي معناها إن الموقع يستخدم الترجمة الجاهزة للزر (عربي/إنجليزي/إسباني/برتغالي/فرنسي/سواحيلي). ولو كتبت عنوان بنفسك هيظهر زي ما هو في كل اللغات.</p>
+    </section>
+
+    <!-- ====== واتساب (مجموعات بس — مفيش أرقام) ====== -->
+    <section class="tabpane" id="tab-wa" hidden>
+      <section class="panel vid" id="groupsPanel">
+        <h2>روابط مجموعات واتساب</h2>
+        <p class="sub">الرابط اللي بيفتح في قسم «أرسل تلاوتك» على الموقع، لكل مسار. التواصل كله على جروبات واتساب — مفيش أرقام.</p>
+        <label for="groupMen">رابط مجموعة الرجال</label>
+        <div class="vid-row">
+          <input id="groupMen" type="url" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://chat.whatsapp.com/...">
+          <button class="btn ghost" id="groupMenOpen" type="button">فتح</button>
+          <button class="btn green" id="groupMenSave" type="button">حفظ</button>
+        </div>
+        <label for="groupWomen">رابط مجموعة النساء</label>
+        <div class="vid-row">
+          <input id="groupWomen" type="url" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://chat.whatsapp.com/...">
+          <button class="btn ghost" id="groupWomenOpen" type="button">فتح</button>
+          <button class="btn green" id="groupWomenSave" type="button">حفظ</button>
+        </div>
+        <h3 class="sub-h">نصوص كروت واتساب</h3>
+        <p class="sub">تظهر في النسخة العربية فوق الوصف. اتركها فارغة لاستخدام النص الافتراضي.</p>
+        <label for="waLMen">نص كارت الرجال</label>
+        <div class="vid-row"><input id="waLMen" type="text" maxlength="120" autocomplete="off" placeholder="مجموعة الواتساب - رجال"></div>
+        <label for="waLWomen">نص كارت النساء</label>
+        <div class="vid-row"><input id="waLWomen" type="text" maxlength="120" autocomplete="off" placeholder="مجموعة الواتساب - نساء"><button class="btn green" id="waTextSave" type="button">حفظ النصوص</button></div>
+        <p class="msg" id="waTextMsg" role="alert"></p>
+        <p class="msg" id="groupsMsg" role="alert"></p>
+      </section>
+    </section>
+
+    <!-- ====== تليجرام ====== -->
+    <section class="tabpane" id="tab-tg" hidden>
+      <section class="panel vid" id="telegramPanel">
+        <h2>روابط تليجرام</h2>
+        <p class="sub">جروب الرجال، جروب النساء، والقناة العامة. المدخل اللي من غير لينك مش بيظهر على الموقع.</p>
+        <label for="tgMen">جروب تليجرام — مسار الرجال</label>
+        <div class="vid-row">
+          <input id="tgMen" type="url" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://t.me/...">
+          <button class="btn ghost" id="tgMenOpen" type="button">فتح</button>
+          <button class="btn green" id="tgMenSave" type="button">حفظ</button>
+        </div>
+        <label for="tgWomen">جروب تليجرام — مسار النساء</label>
+        <div class="vid-row">
+          <input id="tgWomen" type="url" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://t.me/...">
+          <button class="btn ghost" id="tgWomenOpen" type="button">فتح</button>
+          <button class="btn green" id="tgWomenSave" type="button">حفظ</button>
+        </div>
+        <label for="tgChannel">القناة العامة (للرجال والنساء)</label>
+        <div class="vid-row">
+          <input id="tgChannel" type="url" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://t.me/...">
+          <button class="btn ghost" id="tgChannelOpen" type="button">فتح</button>
+          <button class="btn green" id="tgChannelSave" type="button">حفظ</button>
+        </div>
+        <h3 class="sub-h">نصوص بلوك تليجرام</h3>
+        <p class="sub">العنوان والوصف يظهران فوق الكروت (لو فاضيين ما يظهرانش). نصوص الكروت الثلاثة تظهر في النسخة العربية.</p>
+        <label for="tgTitle">عنوان البلوك</label>
+        <div class="vid-row"><input id="tgTitle" type="text" maxlength="120" autocomplete="off" placeholder="اتركه فارغًا لعرض الأيقونة فقط"></div>
+        <label for="tgDesc">وصف تحت العنوان</label>
+        <div class="vid-row"><input id="tgDesc" type="text" maxlength="120" autocomplete="off" placeholder="اتركه فارغًا لإخفاء الوصف"></div>
+        <label for="tgLMen">نص الكارت الأول</label>
+        <div class="vid-row"><input id="tgLMen" type="text" maxlength="120" autocomplete="off" placeholder="مجموعة التليجرام - رجال"></div>
+        <label for="tgLWomen">نص الكارت الثاني</label>
+        <div class="vid-row"><input id="tgLWomen" type="text" maxlength="120" autocomplete="off" placeholder="مجموعة التليجرام - نساء"></div>
+        <label for="tgLChannel">نص الكارت الثالث</label>
+        <div class="vid-row"><input id="tgLChannel" type="text" maxlength="120" autocomplete="off" placeholder="قناة التليجرام - رجال نساء"><button class="btn green" id="tgTextSave" type="button">حفظ النصوص</button></div>
+        <p class="msg" id="tgTextMsg" role="alert"></p>
+        <p class="msg" id="telegramMsg" role="alert"></p>
+      </section>
+    </section>
+
+    <!-- ====== نصوص الموقع ====== -->
+    <section class="tabpane" id="tab-texts" hidden>
+      <section class="panel" id="platsPanel">
+        <h2>منصتان أسفل الصفحة</h2>
+        <p class="sub">اللوجو والاسم والرابط في آخر الصفحة الرئيسية. الاسم يظهر تحت اللوجو، والرابط يفتح في تاب جديد. لو الرابط فاضي أو «إخفاء من الموقع» مفعّل، البطاقة مش بتظهر.</p>
+        <label for="pl1Name">المنصة الأولى — الاسم</label>
+        <div class="vid-row"><input id="pl1Name" type="text" maxlength="60" autocomplete="off" placeholder="منصة ختمتي الشهرية"></div>
+        <label for="pl1Url">المنصة الأولى — الرابط</label>
+        <div class="vid-row">
+          <input id="pl1Url" type="url" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://...">
+          <button class="btn ghost" id="pl1Open" type="button">فتح</button>
+          <button class="btn green" id="pl1Save" type="button">حفظ</button>
+        </div>
+        <label class="pl-chk"><input id="pl1Hide" type="checkbox"> إخفاء من الموقع</label>
+        <label for="pl2Name">المنصة الثانية — الاسم</label>
+        <div class="vid-row"><input id="pl2Name" type="text" maxlength="60" autocomplete="off" placeholder="بداية المقرئ"></div>
+        <label for="pl2Url">المنصة الثانية — الرابط</label>
+        <div class="vid-row">
+          <input id="pl2Url" type="url" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://...">
+          <button class="btn ghost" id="pl2Open" type="button">فتح</button>
+          <button class="btn green" id="pl2Save" type="button">حفظ</button>
+        </div>
+        <label class="pl-chk"><input id="pl2Hide" type="checkbox"> إخفاء من الموقع</label>
+        <p class="msg" id="plMsg" role="alert"></p>
+      </section>
+      <section class="panel">
+        <h2>نصوص الموقع</h2>
+        <p class="sub">اختار اللغة، عدّل أي نص، واضغط «حفظ النصوص». التغيير يظهر على الموقع على طول — من غير إعادة نشر.</p>
+        <div class="txlangs" id="txLangs" role="tablist" aria-label="لغة النصوص"></div>
+        <div class="tx-tools">
+          <input id="txSearch" class="tx-search" type="search" placeholder="دوّر على نص أو كلمة…" autocomplete="off" aria-label="بحث في النصوص">
+          <span class="tx-count" id="txCount"></span>
+        </div>
+        <div id="txList" class="txlist"></div>
+        <div class="panel-actions">
+          <button class="btn ghost" id="txResetLang" type="button">إرجاع نصوص اللغة للافتراضي</button>
+          <button class="btn green" id="txSave" type="button">حفظ النصوص</button>
+        </div>
+        <p class="msg" id="txMsg" role="alert"></p>
+        <p class="hint">النص اللي تعدّله بيتحفظ في اللغة اللي مختارها بس. لو مسحت النص أو رجّعته زي الافتراضي بيرجع للأصلي. بعض النصوص فيها وسوم HTML زي &lt;em&gt; — سيبها زي ما هي.</p>
+      </section>
+    </section>
+
+    <!-- ====== كلمة السر ====== -->
+    <section class="tabpane" id="tab-pw" hidden>
+      <section class="panel pw">
+        <h2>كلمة السر</h2>
+        <form id="pwForm">
+          <div class="pw-grid">
+            <div><label for="curPw">كلمة السر الحالية</label><input id="curPw" type="password" autocomplete="current-password" required></div>
+            <div><label for="newPw">كلمة السر الجديدة (٨ أحرف على الأقل)</label><input id="newPw" type="password" autocomplete="new-password" required minlength="8"></div>
+            <div><label for="newPw2">تأكيد الجديدة</label><input id="newPw2" type="password" autocomplete="new-password" required minlength="8"></div>
+          </div>
+          <button class="btn navy" type="submit">تغيير كلمة السر</button>
+          <p class="msg" id="pwMsg" role="alert"></p>
+        </form>
+      </section>
+    </section>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script src="/admin/app.js?v=f9b2e6ad02"></script>
+</body>
+</html>
