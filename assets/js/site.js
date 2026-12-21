@@ -531,7 +531,7 @@ let wordAudio = null;
 let pickTimer = null;
 
 /* data-g يبدأ من صفر، وملفات الكلمات مرقّمة من ١. ASSET_V يمنع كاش قديم على الموبايل */
-const ASSET_V = 'f9b2e6ad02';
+const ASSET_V = '1fcfd730ae';
 function wordFile(g) { return 'assets/audio/w' + (Number(g) + 1) + '.mp3?v=' + ASSET_V; }
 
 function playWordAudio(g) {
@@ -902,7 +902,8 @@ function updateWa() {
     const ttl = $('#waTitle' + (route === 'men' ? 'Men' : 'Women'));
     if (ttl) {
       const g = (ACTIVE_NUMBERS && ACTIVE_NUMBERS.groups) || {};
-      const custom = LANG === 'ar' ? String(g['l_' + route] || '') : '';
+      const custom = (g.labels && g.labels[route] && g.labels[route][LANG]) ||
+        (LANG === 'ar' ? String(g['l_' + route] || '') : '');
       ttl.textContent = custom || t('wa.' + route + '.title', LANG);
     }
     if (!a) return;
@@ -931,7 +932,8 @@ function updateTelegram() {
     if (open) open.href = link;
     const lab = row.querySelector('.tg-t');
     if (lab) {
-      const custom = LANG === 'ar' ? String(tg['l_' + k] || '') : '';
+      const custom = (tg.labels && tg.labels[k] && tg.labels[k][LANG]) ||
+        (LANG === 'ar' ? String(tg['l_' + k] || '') : '');
       lab.textContent = custom || t('tg.' + k, LANG);
     }
   });
@@ -981,7 +983,7 @@ function applyPlatforms(p) {
     const a = document.querySelector('.plat[data-plat="' + pair[0] + '"]');
     if (!a) return;
     const it = p[pair[1]] || {};
-    const name = String(it.name || '').trim();
+    const name = String((it.labels && it.labels[LANG]) || it.name || '').trim();
     const url = String(it.url || '').trim();
     if (it.hidden || !url) { a.hidden = true; return; }
     a.hidden = false;
@@ -991,6 +993,15 @@ function applyPlatforms(p) {
     const img = a.querySelector('img');
     if (img && name) img.setAttribute('alt', name);
   });
+  /* ترتيب المنصتين حسب اللي محفوظ في اللوحة */
+  const row = document.querySelector('.plats-row');
+  if (row) {
+    [['1', 'p1'], ['2', 'p2']]
+      .map(pair => ({ el: row.querySelector('.plat[data-plat="' + pair[0] + '"]'), order: Number((p[pair[1]] || {}).order) || 0 }))
+      .filter(x => x.el)
+      .sort((a, b) => a.order - b.order)
+      .forEach(x => row.appendChild(x.el));
+  }
 }
 window.fatihaApplyPlatforms = applyPlatforms;
 
