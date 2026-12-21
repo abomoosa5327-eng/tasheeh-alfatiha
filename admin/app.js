@@ -155,9 +155,11 @@
     ['p1', 'p2'].forEach(function (k, i) {
       var d = DEFAULT_PLATFORMS[k], s = p[k];
       if (s) {
+        var lab = clone(s.labels || {});
+        if (!lab.ar && s.name) lab.ar = s.name;
         S.platforms[k] = {
           name: s.name || '',
-          labels: clone(s.labels || {}),
+          labels: lab,
           url: s.url || '',
           hidden: !!s.hidden,
           order: Number.isFinite(Number(s.order)) ? Number(s.order) : i

@@ -531,7 +531,7 @@ let wordAudio = null;
 let pickTimer = null;
 
 /* data-g يبدأ من صفر، وملفات الكلمات مرقّمة من ١. ASSET_V يمنع كاش قديم على الموبايل */
-const ASSET_V = '1fcfd730ae';
+const ASSET_V = 'd12b3f166c';
 function wordFile(g) { return 'assets/audio/w' + (Number(g) + 1) + '.mp3?v=' + ASSET_V; }
 
 function playWordAudio(g) {
